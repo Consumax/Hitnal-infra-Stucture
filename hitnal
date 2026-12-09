@@ -1,0 +1,575 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Building2,
+  Calendar,
+  CheckCircle,
+  ClipboardList,
+  Clock,
+  Compass,
+  HardHat,
+  Layers,
+  Phone,
+  Quote,
+  Ruler,
+  ShieldCheck,
+  Timer,
+  Users,
+  Wrench,
+} from "lucide-react";
+import heroHomeImg from "@/assets/hero-home.jpg.asset.json";
+import logoAsset from "@/assets/hitnal-logo.png.asset.json";
+import founderPhoto from "@/assets/basavaraj-photo.jpg.asset.json";
+import blueprintsImg from "@/assets/blueprints.jpg";
+import ctaImg from "@/assets/cta-structure.jpg";
+import completedElevation from "@/assets/projects/hitnal-red-brick-elevation.jpeg.asset.json";
+import siteFoundation from "@/assets/projects/image-4.png.asset.json";
+import interiorView from "@/assets/projects/interior-view.jpeg.asset.json";
+import { btn, PlaceholderNote, Section, SectionHead } from "@/components/site/ui";
+import { HeroLeadForm } from "@/components/site/HeroLeadForm";
+import { SITE } from "@/lib/site";
+import {
+  BUSINESS_SYSTEMS,
+  PROCESS,
+  PROJECT_FIELDS,
+  PROJECT_SLOTS,
+  SERVICES,
+  WHY,
+} from "@/lib/content";
+import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+const TITLE = "HITNAL INFRA | Construction Company in Bengaluru";
+const DESCRIPTION =
+  "HITNAL INFRASTRUCTURE is a Bengaluru construction company delivering residential, commercial, turnkey, civil, structural and renovation solutions with engineering expertise and transparent project management.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
+  component: HomePage,
+});
+
+const SERVICE_ICONS = [
+  HardHat,
+  Building2,
+  Layers,
+  Ruler,
+  Wrench,
+  ClipboardList,
+  Compass,
+  ClipboardList,
+  Layers,
+];
+
+const CATEGORIES = ["Residential", "Commercial", "Civil Works", "Structural", "Renovation", "Infrastructure"];
+
+function HomePage() {
+  const [filter, setFilter] = useState("Residential");
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden bg-navy-deep">
+        <img
+          src={heroHomeImg.url}
+          alt="Modern luxury multi-storey villa exterior at twilight with warm interior lighting, driveway and tropical landscaping"
+          width={1920}
+          height={1080}
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/90 via-navy-deep/65 to-navy/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-transparent to-navy-deep/40" />
+        <div className="container-x relative grid gap-12 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <div className="inline-flex items-center gap-3 rounded-full border border-gold/40 bg-navy-deep/80 px-4 py-2 backdrop-blur-sm">
+              <img
+                src={logoAsset.url}
+                alt="HITNAL INFRA logo"
+                width={36}
+                height={36}
+                className="size-9 rounded object-contain"
+              />
+              <span className="text-[13px] font-bold tracking-[0.12em] text-navy-foreground uppercase">
+                HITNAL INFRASTRUCTURE
+              </span>
+            </div>
+
+            <h1 className="mt-6 max-w-3xl text-4xl leading-[1.05] font-extrabold text-navy-foreground sm:text-5xl md:text-[3.6rem]">
+              Best House Construction
+              <br />
+              Company <span className="text-gold">in Bengaluru</span>
+            </h1>
+            <p className="mt-4 text-lg font-semibold text-gold md:text-xl">
+              Build Right with HITNAL INFRA
+            </p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-navy-foreground/80 md:text-lg">
+              Delivering quality homes with transparent cost-plus construction contracts, expert
+              civil and structural engineering, and exceptional project value. Bengaluru&apos;s
+              trusted construction partner since {SITE.since}.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                onClick={() => track("estimate_request", { location: "hero" })}
+                className={btn.gold}
+              >
+                View Packages <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                to="/projects"
+                onClick={() => track("project_enquiry", { location: "hero" })}
+                className={btn.outlineLight}
+              >
+                Our Projects
+              </Link>
+              <a
+                href={SITE.phoneHref}
+                onClick={() => track("call_click", { location: "hero" })}
+                className="inline-flex items-center justify-center gap-2 border border-navy-foreground/35 px-6 py-3.5 text-sm font-bold tracking-wide text-navy-foreground transition-all hover:border-gold hover:text-gold active:translate-y-px"
+              >
+                <Phone className="size-4" /> Call Now
+              </a>
+            </div>
+
+            <ul className="mt-8 grid max-w-2xl gap-px overflow-hidden border border-navy-foreground/15 bg-navy-foreground/10 sm:grid-cols-3">
+              {[
+                { icon: ClipboardList, top: "STAGE-WISE", bottom: "Progress Updates" },
+                { icon: ShieldCheck, top: "QUALITY", bottom: "Engineering Checks" },
+                { icon: Timer, top: "TRANSPARENT", bottom: "Costing & BOQ" },
+              ].map(({ icon: Icon, top, bottom }) => (
+                <li key={top} className="flex items-center gap-3 bg-navy-deep/85 px-4 py-4">
+                  <Icon className="size-6 shrink-0 text-gold" aria-hidden="true" />
+                  <span className="leading-tight">
+                    <span className="block text-[11px] font-bold tracking-[0.16em] text-gold">
+                      {top}
+                    </span>
+                    <span className="block text-sm font-semibold text-navy-foreground">
+                      {bottom}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <HeroLeadForm />
+        </div>
+
+        {/* METRIC BAR */}
+        <div className="relative border-t border-navy-foreground/10 bg-navy-deep/80 backdrop-blur-sm">
+          <div className="container-x grid grid-cols-2 divide-navy-foreground/10 md:grid-cols-4">
+            {[
+              { value: "17+", label: "Years Experience" },
+              { value: "150+", label: "Projects Delivered" },
+              { value: "100%", label: "Transparent Pricing" },
+              { value: "ISO", label: "9001:2015 Certified" },
+            ].map(({ value, label }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center justify-center border-b border-navy-foreground/10 py-6 text-center md:border-b-0 md:border-r last:md:border-r-0"
+              >
+                <span className="text-3xl font-extrabold text-gold md:text-4xl">{value}</span>
+                <span className="mt-1 text-[11px] font-bold tracking-[0.12em] text-navy-foreground/70 uppercase">
+                  {label}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
+      {/* TRUST */}
+      <Section>
+        <div className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHead
+              eyebrow="Why HITNAL INFRA"
+              title="Engineering Knowledge Meets Practical Construction Experience"
+              subtitle="From initial planning and estimation to structural coordination, site execution, quality control and final handover, HITNAL INFRA brings engineering discipline into every stage of construction."
+            />
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {[
+                "Professionally managed construction",
+                "Civil & Structural Engineering expertise",
+                "Transparent project coordination",
+                "Systematic planning",
+                "Quality-focused execution",
+                "Timely project delivery",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm font-semibold text-navy">
+                  <BadgeCheck className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative">
+            <img
+              src={blueprintsImg}
+              alt="Structural drawings, scale rule and safety helmet on an engineer's desk"
+              width={1408}
+              height={1008}
+              loading="lazy"
+              className="w-full object-cover shadow-[var(--shadow-elevated)]"
+            />
+            <div className="absolute -bottom-6 -left-2 hidden bg-navy px-7 py-6 shadow-[var(--shadow-elevated)] sm:block">
+              <p className="text-3xl font-extrabold text-gold">{SITE.since}</p>
+              <p className="mt-1 text-xs font-bold tracking-[0.2em] text-navy-foreground/70 uppercase">
+                Engineering-led since
+              </p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* FOUNDER PREVIEW */}
+      <Section>
+        <SectionHead
+          eyebrow="Leadership"
+          title="Engineering Leadership Behind HITNAL INFRA"
+          align="center"
+        />
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+          <div className="relative aspect-4/5 w-full max-w-sm overflow-hidden border border-border bg-surface">
+            <img
+              src={founderPhoto.url}
+              alt="Basavaraj A B — Founder & Civil / Structural Engineering Professional, HITNAL INFRASTRUCTURE"
+              width={800}
+              height={1000}
+              loading="lazy"
+              className="size-full object-cover"
+            />
+          </div>
+          <div className="space-y-8">
+            <div>
+              <p className="text-lg font-bold text-navy">{SITE.founder}</p>
+              <p className="text-sm font-semibold text-gold">
+                Founder &amp; Civil / Structural Engineering Professional
+              </p>
+              <p className="mt-5 leading-relaxed text-muted-foreground">
+                Basavaraj A B is a Civil and Structural Engineering professional with a strong
+                academic foundation and extensive practical experience in building construction,
+                structural engineering, project planning, estimation, site execution and
+                infrastructure development.
+              </p>
+              <p className="mt-4 leading-relaxed text-muted-foreground">
+                His professional journey began in 2009, with a clear focus on combining sound
+                engineering principles with practical construction expertise. Over the years, he has
+                developed an in-depth understanding of how thoughtful planning, structural safety,
+                quality workmanship and disciplined execution come together to create buildings that
+                are functional, durable and built for the long term.
+              </p>
+            </div>
+
+
+            <div>
+              <h4 className="text-xs font-bold tracking-[0.2em] text-gold uppercase">
+                Professional Expertise
+              </h4>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Building Planning & Vastu",
+                  "Estimation & Project Planning",
+                  "Site Engineering & Construction",
+                  "Structural Engineering",
+                  "Project Management Consultancy",
+                  "Turnkey Construction",
+                ].map((item) => {
+                  const highlighted =
+                    item === "Project Management Consultancy" || item === "Turnkey Construction";
+                  return (
+                    <li
+                      key={item}
+                      className={
+                        highlighted
+                          ? "flex items-start gap-3 rounded-md border border-gold/60 bg-gold/10 px-3 py-2 text-sm font-semibold text-navy"
+                          : "flex items-start gap-3 text-sm font-semibold text-navy"
+                      }
+                    >
+                      <BadgeCheck className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+                      {item}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <blockquote className="border-l-2 border-gold pl-5">
+              <Quote className="size-6 text-gold" aria-hidden="true" />
+              <p className="mt-3 text-base font-bold leading-relaxed text-navy">
+                “Strong structures begin with strong foundations — in engineering, execution and
+                trust.”
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                — {SITE.founder}, Founder, HITNAL INFRA
+              </p>
+            </blockquote>
+
+            <Link to="/about" className={cn(btn.outline, "mt-2")}>
+              Know Our Story <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </Section>
+
+      
+
+      {/* SERVICES */}
+      <Section tone="surface" id="services">
+        <SectionHead
+          eyebrow="Services"
+          title="Complete Construction Solutions Under One Professional Team"
+          subtitle="From planning to project handover, HITNAL INFRA helps clients manage construction with greater clarity, quality and confidence."
+        />
+        <div className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((s, i) => {
+            const Icon = SERVICE_ICONS[i] ?? HardHat;
+            return (
+              <article
+                key={s.title}
+                className="group bg-background p-8 transition-colors hover:bg-navy"
+              >
+                <Icon
+                  className="size-7 text-gold transition-transform group-hover:scale-110"
+                  aria-hidden="true"
+                />
+                <h3 className="mt-5 text-lg font-bold text-navy group-hover:text-navy-foreground">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground group-hover:text-navy-foreground/75">
+                  {s.text}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <div className="mt-10">
+          <Link to="/contact" className={btn.navy}>
+            Discuss Your Requirement <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </Section>
+
+      {/* WHY CHOOSE */}
+      <Section>
+        <SectionHead eyebrow="Our Difference" title="Why Clients Choose HITNAL INFRA" />
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {WHY.map((w, i) => (
+            <div key={w.title} className="border-t-2 border-gold/70 pt-6">
+              <span className="text-xs font-bold tracking-[0.2em] text-gold">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-navy">{w.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{w.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* PROCESS */}
+      <Section tone="surface">
+        <SectionHead eyebrow="Our Process" title="From Your Idea to Project Handover" />
+        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {PROCESS.map((p) => (
+            <li key={p.no} className="relative border-l-2 border-gold/40 pl-5 lg:border-l-0 lg:border-t-2 lg:pt-5 lg:pl-0">
+              <span className="text-2xl font-extrabold text-gold">{p.no}</span>
+              <h3 className="mt-2 text-base font-bold text-navy">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-12 overflow-x-auto border border-border bg-background px-6 py-5 text-xs font-semibold tracking-wide whitespace-nowrap text-muted-foreground">
+          Customer → Requirement → Design → Estimate → Agreement → Construction → Quality Check →
+          Handover → Support
+        </p>
+      </Section>
+
+      {/* PROJECTS PREVIEW */}
+      <Section tone="surface">
+        <SectionHead
+          eyebrow="Portfolio"
+          title="Our Construction & Engineering Work"
+          subtitle="Explore projects representing our approach to planning, engineering, workmanship and execution."
+        />
+        <div className="mt-8 flex flex-wrap gap-2">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setFilter(c)}
+              aria-pressed={filter === c}
+              className={cn(
+                "border px-4 py-2 text-xs font-bold tracking-wide transition-colors",
+                filter === c
+                  ? "border-gold bg-gold text-gold-foreground"
+                  : "border-border bg-background text-muted-foreground hover:border-gold hover:text-navy",
+              )}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <article key={i} className="group overflow-hidden bg-background shadow-[var(--shadow-card)]">
+              <div className="aspect-4/3 overflow-hidden bg-navy/5">
+                <img
+                  src={i === 0 ? completedElevation.url : i === 1 ? siteFoundation.url : interiorView.url}
+                  alt={
+                    i === 0
+                      ? "Completed red-brick residential building by HITNAL INFRA"
+                      : i === 1
+                        ? "Foundation excavation and construction work in progress"
+                        : "Completed residential interior execution by HITNAL INFRA"
+                  }
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="p-6">
+                <p className="text-[11px] font-bold tracking-[0.18em] text-gold uppercase">
+                  {filter}
+                </p>
+                <h3 className="mt-2 text-base font-bold text-navy">Project content slot</h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Prepared for genuine HITNAL INFRA project details: {PROJECT_FIELDS.slice(1, 6).join(", ")}.
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Link to="/projects" className={btn.navy}>
+            View All Projects <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </Section>
+
+      {/* QUALITY COMMITMENT */}
+      <Section tone="navy">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <SectionHead light eyebrow="Our Commitment" title="Plan Better. Build Better. Deliver Better." />
+            <p className="mt-6 leading-relaxed text-navy-foreground/75">
+              We combine engineering knowledge, quality materials, skilled workmanship and
+              systematic project management to deliver construction that meets high standards of
+              safety, durability and workmanship.
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-px bg-navy-foreground/10 sm:grid-cols-3">
+            {[
+              { icon: Ruler, label: "Engineering" },
+              { icon: ShieldCheck, label: "Safety" },
+              { icon: BadgeCheck, label: "Quality" },
+              { icon: ClipboardList, label: "Transparency" },
+              { icon: Timer, label: "Timely Execution" },
+              { icon: HardHat, label: "Customer Satisfaction" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex flex-col items-center gap-3 bg-navy p-6 text-center">
+                <Icon className="size-6 text-gold" aria-hidden="true" />
+                <span className="text-xs font-bold tracking-wide text-navy-foreground">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-14 border-t border-navy-foreground/10 pt-8">
+          <p className="text-[11px] font-bold tracking-[0.2em] text-gold uppercase">
+            Systems behind every project
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-navy-foreground/70">
+            {BUSINESS_SYSTEMS.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+
+      {/* FINAL MESSAGE */}
+      <Section>
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-extrabold text-navy md:text-[2.6rem]">
+            Your Project Deserves More Than Just a Contractor.
+          </h2>
+          <h3 className="mt-4 text-xl font-bold text-gold">
+            It Deserves Planning. Engineering. Responsibility.
+          </h3>
+          <p className="mt-6 leading-relaxed text-muted-foreground">
+            HITNAL INFRA combines professional engineering knowledge, construction experience and
+            systematic execution to help clients build with greater confidence.
+          </p>
+          <p className="mt-6 text-sm font-bold tracking-[0.3em] text-navy uppercase">
+            Plan. Build. Deliver.
+          </p>
+          <Link
+            to="/contact"
+            onClick={() => track("project_enquiry", { location: "home_final" })}
+            className={cn(btn.gold, "mt-8")}
+          >
+            Start Your Project With HITNAL INFRA <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </Section>
+
+      {/* FINAL CTA */}
+      <section className="relative isolate overflow-hidden bg-navy-deep">
+        <img
+          src={ctaImg}
+          alt="Reinforcement cage and concrete column work at a construction site"
+          width={1920}
+          height={1008}
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy/60" />
+        <div className="container-x relative py-20 text-center md:py-28">
+          <h2 className="mx-auto max-w-3xl text-3xl font-extrabold text-navy-foreground md:text-[2.75rem]">
+            Planning to Build Your Home or Commercial Project?
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-navy-foreground/75">
+            Speak with HITNAL INFRA about your site, construction requirement, budget and project
+            goals.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/contact"
+              onClick={() => track("estimate_request", { location: "home_cta" })}
+              className={btn.gold}
+            >
+              Request an Estimate
+            </Link>
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("whatsapp_click", { location: "home_cta" })}
+              className={btn.outlineLight}
+            >
+              WhatsApp HITNAL INFRA
+            </a>
+          </div>
+          <p className="mt-8 text-xs font-semibold tracking-[0.16em] text-navy-foreground/60 uppercase">
+            Bengaluru | Residential | Commercial | Turnkey | Civil &amp; Structural Works
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
